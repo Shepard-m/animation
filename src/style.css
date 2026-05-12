@@ -1,0 +1,166 @@
+* {
+	box-sizing: border-box;
+}
+
+body,
+html {
+	margin: 0;
+	background-color: grey;
+	height: 100svh;
+}
+
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 24px;
+}
+
+.app {
+	max-width: 1220px;
+	width: 100%;
+	height: min(760px, calc(100svh - 48px));
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.animation-panel {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.animation-panel__label {
+	color: #ffffff;
+	font: 600 14px/1.2 Arial, sans-serif;
+}
+
+.animation-panel__select {
+	min-width: 220px;
+	padding: 8px 10px;
+	font: 500 14px/1.2 Arial, sans-serif;
+	color: #1f1f1f;
+	background: #ffffff;
+	border: 1px solid #d7d7d7;
+	border-radius: 6px;
+}
+
+.animation-stage {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	background: #2c2c2c;
+}
+
+.animation-canvas,
+.animation-stage > canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.win-dialog {
+	border: none;
+	padding: 0;
+	background: transparent;
+	border-radius: 20px;
+	max-width: 400px;
+	width: 90vw;
+}
+
+.win-dialog[open] {
+	animation: win-dialog-pop 0.25s ease-out;
+}
+
+.win-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.6);
+	backdrop-filter: blur(4px);
+	animation: win-dialog-fade 0.2s ease-out;
+}
+
+.win-dialog__content {
+	background: #ffffff;
+	border-radius: 20px;
+	box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+	overflow: hidden;
+}
+
+.win-dialog__header {
+	padding: 28px 28px 0;
+	text-align: center;
+}
+
+.win-dialog__title {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 700;
+	color: #1a1a2e;
+	line-height: 1.3;
+}
+
+.win-dialog__body {
+	padding: 20px 28px;
+	text-align: center;
+}
+
+.win-dialog__text {
+	margin: 0;
+	font-size: 16px;
+	color: #4a4a68;
+	line-height: 1.5;
+}
+
+.win-dialog__footer {
+	padding: 0 28px 28px;
+	display: flex;
+	justify-content: center;
+}
+
+.win-dialog__button {
+	padding: 14px 32px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #ffffff;
+	background: #4361ee;
+	border: none;
+	border-radius: 12px;
+	cursor: pointer;
+	transition:
+		background 0.2s ease,
+		transform 0.1s ease;
+}
+
+.win-dialog__button:hover {
+	background: #3051d0;
+}
+
+.win-dialog__button:active {
+	transform: scale(0.98);
+}
+
+.win-dialog__button:focus-visible {
+	outline: 3px solid rgba(67, 97, 238, 0.4);
+	outline-offset: 2px;
+}
+
+@keyframes win-dialog-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.95) translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}
+
+@keyframes win-dialog-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
