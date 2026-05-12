@@ -1,8 +1,17 @@
-import { AnimatedSprite, Application, Container, Sprite, type ApplicationOptions, type Renderer } from 'pixi.js';
+import {
+	AnimatedSprite,
+	Application,
+	Container,
+	Sprite,
+	type ApplicationOptions,
+	type ProgressCallback,
+	type Renderer,
+} from 'pixi.js';
 import { Player } from './component/player';
 import { Platform } from './component/platform';
 import { createPositionPlatform, type TLevelPlatform } from './utils/constant';
-import { getSprite, getTexture, loadTextureMario, type TAliasParts } from './utils/assets';
+import { getSprite, getTexture, type TAliasParts } from './utils/assets';
+import { loadMarioTextures } from '../../utils/assets';
 import { WinModal } from './component/modal';
 
 type settingsInit = Partial<ApplicationOptions> | undefined;
@@ -39,7 +48,7 @@ export class GameMario {
 		this.worldOffsetX = 0;
 	}
 
-	init = async () => {
+	init = async (onLoadProgress?: ProgressCallback) => {
 		try {
 			await this.app.init({
 				background: this.settingsInit?.background || '#2c2c2c',
@@ -47,7 +56,7 @@ export class GameMario {
 			});
 			this.container.appendChild(this.app.canvas);
 
-			await loadTextureMario();
+			await loadMarioTextures(onLoadProgress);
 			this.platformsPosition = createPositionPlatform(
 				getTexture('platform'),
 				getTexture('platformSmallTall'),
@@ -57,7 +66,7 @@ export class GameMario {
 			if (this.platformsPosition.length === 0) throw new Error('not platformsPosition in GameMario');
 
 			this.createWordTexture('background');
-			this.createWordTexture('hills');
+			this.createWordTexture('hills', 20);
 
 			this.platformsPosition.forEach((p) => {
 				const platform = new Platform({ position: p, isSmallVariant: Boolean(p.isSmall) });

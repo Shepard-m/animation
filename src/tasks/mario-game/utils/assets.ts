@@ -14,7 +14,7 @@ type AssetsMap = {
 	alias: TAliasParts;
 	src: string;
 };
-type TMapTextures = Record<TAliasParts, Texture>;
+export type TMapTextures = Record<TAliasParts, Texture>;
 export type TAliasParts = (typeof aliasParts)[number];
 
 export const aliasParts = [
@@ -44,10 +44,6 @@ export const assetsMarioMap = [
 
 	{ alias: 'flagSprite', src: flagSprite },
 ] satisfies AssetsMap[];
-
-export const loadTextureMario = async () => {
-	await Assets.load<TMapTextures>(assetsMarioMap);
-};
 
 export function getTexture(key: TAliasParts): Texture {
 	return Assets.get<Texture>(key);

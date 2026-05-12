@@ -10,8 +10,10 @@ import {
 	Rectangle,
 	FederatedPointerEvent,
 	Ticker,
+	type ProgressCallback,
 } from 'pixi.js';
-import { assetsMap, type TAliasParts } from './assetsMap';
+import { aliasParts, type TAliasParts } from './assetsMap';
+import { loadTankTextures } from '../../utils/assets';
 
 type TankTextures = Record<TAliasParts, Texture>;
 
@@ -91,19 +93,16 @@ export class Tank {
 		this.updateMovementTicker = null;
 	}
 
-	async init() {
+	async init(onLoadProgress?: ProgressCallback) {
 		await this.app.init({ background: '#2c2c2c', resizeTo: this.container });
 
 		this.container.appendChild(this.app.canvas);
 
-		await this.loadTextures();
+		await loadTankTextures(onLoadProgress);
+		this.textures = Object.fromEntries(aliasParts.map((alias) => [alias, Assets.get<Texture>(alias)])) as TankTextures;
 
 		this.position = { x: this.app.screen.width / 2, y: this.app.screen.height / 2 };
 		this.initTank();
-	}
-
-	private async loadTextures() {
-		this.textures = await Assets.load<TankTextures>(assetsMap.sprites);
 	}
 
 	private getLoadedTextures() {

@@ -61,6 +61,51 @@ body {
 	height: 100%;
 }
 
+.texture-loader {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	padding: 24px;
+	background: rgba(16, 18, 22, 0.82);
+}
+
+.texture-loader__content {
+	width: min(360px, 100%);
+}
+
+.texture-loader__title {
+	margin-bottom: 12px;
+	color: #ffffff;
+	font: 700 18px/1.2 Arial, sans-serif;
+	text-align: center;
+}
+
+.texture-loader__track {
+	width: 100%;
+	height: 12px;
+	overflow: hidden;
+	background: #1d222a;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 6px;
+}
+
+.texture-loader__progress {
+	width: 0;
+	height: 100%;
+	background: #49d17d;
+	transition: width 0.15s ease;
+}
+
+.texture-loader__percent {
+	display: block;
+	margin-top: 10px;
+	color: #dfe6ee;
+	font: 600 13px/1.2 Arial, sans-serif;
+	text-align: center;
+}
+
 .win-dialog {
 	border: none;
 	padding: 0;
